@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c28">
+  <meta name="description" content="Make a rain backup plan for your market, find compatible covered bays, and send vendors a clear move sheet.">
+  <title>Canopy Plan · Rain plans for outdoor markets</title>
+  <link rel="icon" href="./canopy.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./handoff.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header" id="organizer-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="Canopy Plan home"><span class="brand-mark" aria-hidden="true"></span><span>Canopy Plan</span></a>
+      <div class="header-context">Rain plans for outdoor markets</div>
+      <button class="button button-quiet" type="button" data-action="guide">How it works</button>
+    </div>
+  </header>
+  <main class="shell" id="organizer-view">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">A dry place for every stall.</h1>
+        <p>When rain shuts a bay, find a covered spot that fits and give each vendor a clear place to go.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="button button-secondary" type="button" data-action="edit">Edit event</button>
+        <button class="button button-primary" type="button" data-action="share">Share plan</button>
+      </div>
+    </section>
+    <p class="notice" id="page-notice" role="status" hidden></p>
+    <section id="workbench" class="workbench" aria-label="Rain plan workspace"></section>
+    <noscript><p class="notice">Enable JavaScript to calculate a rain plan.</p></noscript>
+    <p id="plan-announcement" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+  <footer class="shell site-footer" id="organizer-footer"><span>Canopy Plan</span><span id="footer-status">Edits save in this browser</span></footer>
+  <main class="arrival-view" id="arrival-view" hidden></main>
+  <dialog class="dialog" id="dialog" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>

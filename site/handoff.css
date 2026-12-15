@@ -1,0 +1,202 @@
+.arrival-view {
+  min-height: 100vh;
+  padding: clamp(17px, 6vw, 64px) 16px 40px;
+  color: var(--text);
+  background: var(--canvas);
+}
+
+.arrival-shell {
+  width: min(100%, 700px);
+  margin-inline: auto;
+}
+
+.arrival-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 20px;
+}
+
+.arrival-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: .88rem;
+  text-underline-offset: 4px;
+}
+
+.arrival-back:hover { color: var(--text); }
+
+.arrival-pass {
+  --arrival-ink: var(--teal);
+  --arrival-rule: #61938a;
+  --arrival-grid: #2b434c;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--arrival-ink);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: clip;
+  overflow-wrap: anywhere;
+}
+
+.arrival-pass[data-status='waiting'] {
+  --arrival-ink: var(--orange);
+  --arrival-rule: #966f58;
+  --arrival-grid: #3e3b3e;
+}
+
+.arrival-heading, .arrival-vendor, .arrival-destination, .arrival-note, .arrival-footer {
+  padding-inline: clamp(16px, 5vw, 36px);
+}
+
+.arrival-heading {
+  padding-block: 23px 20px;
+}
+
+.arrival-purpose {
+  margin-bottom: 7px;
+  color: var(--arrival-ink);
+  font-size: .85rem;
+  font-weight: 720;
+}
+
+.arrival-heading h1 {
+  font: 760 clamp(1.7rem, 6vw, 2.7rem)/1.05 var(--display);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.arrival-venue {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.arrival-vendor {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 7px 14px;
+  flex-wrap: wrap;
+  border-block-start: 1px solid var(--line);
+  padding-block: 12px;
+  font: 720 clamp(1rem, 3vw, 1.17rem)/1.3 var(--display);
+}
+
+.arrival-status {
+  max-width: 100%;
+  padding: 3px 7px;
+  border: 1px solid var(--arrival-rule);
+  border-radius: 5px;
+  color: var(--arrival-ink);
+  font: 700 .76rem/1.25 var(--sans);
+}
+
+.arrival-destination {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: 12px clamp(12px, 4vw, 24px);
+  align-items: center;
+  background-color: var(--recess);
+  background-image: linear-gradient(90deg, var(--arrival-grid) 1px, transparent 1px), linear-gradient(var(--arrival-grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border-block: 1px solid var(--arrival-rule);
+  padding-block: 17px;
+}
+
+.arrival-here {
+  min-width: 86px;
+  max-width: min(210px, 34vw);
+  padding: 10px 12px 13px;
+  background: var(--raised);
+  border: 1px solid var(--arrival-rule);
+  border-radius: 5px;
+}
+
+.arrival-here span {
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 650;
+}
+
+.arrival-here strong {
+  display: block;
+  color: var(--arrival-ink);
+  font: 740 clamp(1.75rem, 7vw, 3.1rem)/1 var(--display);
+  letter-spacing: -.035em;
+}
+
+.arrival-wayfinding, .arrival-wait {
+  width: fit-content;
+  max-width: 100%;
+  background: var(--recess);
+  border-radius: 4px;
+  box-shadow: 0 0 0 4px var(--recess);
+}
+
+.arrival-wait { grid-column: 1 / -1; }
+
+.arrival-wayfinding h2, .arrival-wait h2 {
+  font: 740 clamp(1.1rem, 4vw, 1.5rem)/1.15 var(--display);
+}
+
+.arrival-wayfinding p, .arrival-wait p { margin-top: 4px; }
+
+.arrival-previous, .arrival-footer time { color: var(--muted); }
+
+.arrival-note {
+  padding-block: 16px;
+  white-space: pre-line;
+}
+
+.arrival-note h2 { font: 720 1rem/1.3 var(--display); }
+
+.arrival-note p { margin-top: 4px; }
+
+.arrival-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--quiet);
+  font-size: .79rem;
+}
+
+.arrival-print { min-height: 44px; }
+
+@media (max-width: 350px) {
+  .arrival-view { padding-inline: 10px; }
+  .arrival-heading, .arrival-vendor, .arrival-destination, .arrival-note, .arrival-footer { padding-inline: 12px; }
+  .arrival-destination { gap: 10px; }
+}
+
+@media print {
+  body:has(.arrival-view:not([hidden])) * { color-scheme: light; }
+
+  .arrival-view, .arrival-pass, .arrival-pass[data-status='waiting'] {
+    --arrival-rule: #666;
+    --arrival-ink: #202020;
+    --line: #888;
+    --muted: #303030;
+    --quiet: #444;
+    background: white;
+    color: #171717;
+  }
+
+  .arrival-view { min-height: 0; padding: 0; }
+
+  .arrival-topline { margin-bottom: 12px; }
+
+  .arrival-view .brand { color: #272727; }
+
+  .arrival-view .brand-mark, .arrival-back, .arrival-print { display: none; }
+
+  .arrival-pass { break-inside: avoid; }
+
+  .arrival-destination, .arrival-here, .arrival-wayfinding, .arrival-wait { background: white; box-shadow: none; }
+}
