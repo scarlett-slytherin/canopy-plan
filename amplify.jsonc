@@ -1,0 +1,8 @@
+{
+  "name": "canopy-plan",
+  "deploy": {
+    "install": "true",
+    "build": "node tools/build.mjs",
+    "output_directory": "dist"
+  }
+}
